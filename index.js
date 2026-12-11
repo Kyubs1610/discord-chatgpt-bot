@@ -32,7 +32,7 @@ client.on('messageCreate', async (message) => {
     await message.channel.sendTyping();
 
     if (message.content.length > msgLengthLimit) {
-      message.reply("Tu m'en demandes trop mon pote, je ne peux pas répondre à un message aussi long. Fais moi un petit résumé.");
+      message.reply("Tu m'en demandes trop mon petit pote, je ne peux pas répondre à un message aussi long. Fais moi un petit résumé.");
       return;
     }
 
@@ -97,4 +97,3 @@ client.on('messageCreate', async (message) => {
 });
 
 client.login(process.env.TOKEN);
-
