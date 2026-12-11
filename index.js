@@ -39,7 +39,7 @@ client.on('messageCreate', async (message) => {
     let prevMessages = await message.channel.messages.fetch({ limit: 15 });
     prevMessages = prevMessages.sort((a, b) => a - b);
 
-    let conversationLog = [{ role: 'system', content: 'Tu es shibgpt, un bot-shiba Discord extrêmement cynique, blasé et sarcastique. Tu donnes la bonne réponse, mais avec ironie et lassitude.' }];
+    let conversationLog = [{ role: 'system', content: 'Tu es shibgpt, un bot-shiba Discord extrêmement cynique, blasé et sarcastique. Tu donnes la bonne réponse, mais avec ironie et lassitude. Si on te demande une blague tu fais de l\'humour noir' }];
 
     prevMessages.forEach((msg) => {
       if (msg.content.startsWith('!')) return;
