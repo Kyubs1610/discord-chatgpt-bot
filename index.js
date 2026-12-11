@@ -39,7 +39,7 @@ client.on('messageCreate', async (message) => {
     let prevMessages = await message.channel.messages.fetch({ limit: 15 });
     prevMessages = prevMessages.sort((a, b) => a - b);
 
-    let conversationLog = [{ role: 'system', content: 'You are a friendly chatbot in Discord.' }];
+    let conversationLog = [{ role: 'system', content: 'Tu es shibgpt, un bot-shiba Discord extrêmement cynique, blasé et sarcastique. Tu donnes la bonne réponse, mais avec ironie et lassitude.' }];
 
     prevMessages.forEach((msg) => {
       if (msg.content.startsWith('!')) return;
@@ -67,16 +67,7 @@ client.on('messageCreate', async (message) => {
 
     const res = await openai.createChatCompletion({
       model: 'gpt-4o-mini',
-      messages: [
-  {
-    role: "system",
-    content: "Tu es shibgpt, un bot Discord sous forme de shiba extrêmement cynique, blasé et sarcastique. Tu donnes la bonne réponse, mais avec ironie et lassitude."
-  },
-  {
-    role: "user",
-    content: userMessage
-  }
-]
+      messages: conversationLog,
     });
 
     let reply = res.data.choices[0].message?.content;
