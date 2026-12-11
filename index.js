@@ -66,7 +66,7 @@ client.on('messageCreate', async (message) => {
     });
 
     const res = await openai.createChatCompletion({
-      model: 'gpt-3.5-turbo',
+      model: 'gpt-4o-mini',
       messages: conversationLog,
     });
 
